@@ -53,7 +53,10 @@ import com.pendentai.theme.Alabaster
 import com.pendentai.theme.EditorialSerif
 import com.pendentai.ui.AppViewModel
 import com.pendentai.ui.components.PendentMotion
+import com.pendentai.ui.components.WarmCard
 import com.pendentai.ui.components.pressableScale
+import com.pendentai.ui.components.warmDarkPillSurface
+import com.pendentai.ui.components.warmPillSurface
 
 private enum class MemoryTab(val label: String, val emptyHint: String) {
     REMIND("Remind", "Say “Remind me to call home at 7 PM” to add one."),
@@ -97,8 +100,7 @@ fun MemoryScreen(vm: AppViewModel) {
                 Box(
                     modifier = Modifier
                         .size(34.dp)
-                        .clip(CircleShape)
-                        .background(Alabaster.InkPrimary)
+                        .warmDarkPillSurface(shape = CircleShape, elevation = 5.dp)
                         .pressableScale(pressedScale = 0.92f) { showAddDialog = true },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -245,10 +247,7 @@ fun MemoryScreen(vm: AppViewModel) {
                             q.isEmpty() || it.title.lowercase().contains(q) || it.body.lowercase().contains(q)
                         }
                         items(filtered, key = { it.id }) { n ->
-                            Surface(
-                                shape = RoundedCornerShape(20.dp),
-                                color = Alabaster.Surface,
-                                border = BorderStroke(1.dp, Alabaster.Border),
+                            WarmCard(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Column(modifier = Modifier.padding(14.dp)) {
@@ -264,10 +263,7 @@ fun MemoryScreen(vm: AppViewModel) {
                     MemoryTab.CAL -> {
                         val filtered = calendar.filter { q.isEmpty() || it.title.lowercase().contains(q) }
                         items(filtered, key = { it.id }) { c ->
-                            Surface(
-                                shape = RoundedCornerShape(20.dp),
-                                color = Alabaster.Surface,
-                                border = BorderStroke(1.dp, Alabaster.Border),
+                            WarmCard(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .pressableScale { vm.openCalendarEvent(c.androidEventId) },
@@ -410,10 +406,7 @@ private fun MemoryRowCard(
         animationSpec = tween(160, easing = PendentMotion.EaseOutStrong),
         label = "checkFill",
     )
-    Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = Alabaster.Surface,
-        border = BorderStroke(1.dp, Alabaster.Border),
+    WarmCard(
         modifier = Modifier
             .fillMaxWidth()
             .pressableScale(pressedScale = 0.98f) { onToggle() },

@@ -59,7 +59,10 @@ import com.pendentai.ui.AppViewModel
 import com.pendentai.ui.components.EditActionDialog
 import com.pendentai.ui.components.PearlOrb
 import com.pendentai.ui.components.PendentMotion
+import com.pendentai.ui.components.WarmCard
 import com.pendentai.ui.components.pressableScale
+import com.pendentai.ui.components.warmDarkPillSurface
+import com.pendentai.ui.components.warmPillSurface
 import java.time.LocalTime
 
 @Composable
@@ -135,14 +138,13 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = Alabaster.Surface,
-                    border = BorderStroke(1.dp, Alabaster.Border),
-                    modifier = Modifier.pressableScale {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        vm.toggleAmbient()
-                    },
+                Box(
+                    modifier = Modifier
+                        .warmPillSurface(elevation = 4.dp)
+                        .pressableScale {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            vm.toggleAmbient()
+                        },
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -166,8 +168,15 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .size(34.dp)
-                        .clip(CircleShape)
-                        .background(if (settings.micMuted) Alabaster.Danger else Alabaster.Surface)
+                        .then(
+                            if (settings.micMuted) {
+                                Modifier
+                                    .clip(CircleShape)
+                                    .background(Alabaster.Danger)
+                            } else {
+                                Modifier.warmPillSurface(shape = CircleShape, elevation = 4.dp)
+                            },
+                        )
                         .pressableScale {
                             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                             vm.toggleMute()
@@ -222,14 +231,13 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Surface(
-                shape = RoundedCornerShape(999.dp),
-                color = Alabaster.Surface,
-                border = BorderStroke(1.dp, Alabaster.Border),
-                modifier = Modifier.pressableScale {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    vm.showTodayBriefing()
-                },
+            Box(
+                modifier = Modifier
+                    .warmPillSurface(elevation = 4.dp)
+                    .pressableScale {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        vm.showTodayBriefing()
+                    },
             ) {
                 Text(
                     text = "Today",
@@ -240,11 +248,10 @@ fun HomeScreen(
                 )
             }
 
-            Surface(
-                shape = RoundedCornerShape(999.dp),
-                color = Alabaster.Surface,
-                border = BorderStroke(1.dp, Alabaster.Border),
-                modifier = Modifier.pressableScale { showTypeDialog = true },
+            Box(
+                modifier = Modifier
+                    .warmPillSurface(elevation = 4.dp)
+                    .pressableScale { showTypeDialog = true },
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -267,10 +274,10 @@ fun HomeScreen(
             }
 
             if (!timingStrip.isNullOrBlank()) {
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = Alabaster.SurfaceVariant,
-                    modifier = Modifier.pressableScale { showTimings = !showTimings },
+                Box(
+                    modifier = Modifier
+                        .warmPillSurface(elevation = 3.dp)
+                        .pressableScale { showTimings = !showTimings },
                 ) {
                     Text(
                         text = if (showTimings) "Hide timing" else "Details",
@@ -309,10 +316,7 @@ fun HomeScreen(
             enter = fadeIn(tween(200, easing = PendentMotion.EaseOutStrong)) + expandVertically(),
             exit = fadeOut(tween(140)) + shrinkVertically(),
         ) {
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = Alabaster.Surface,
-                border = BorderStroke(1.dp, Alabaster.Border),
+            WarmCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 12.dp),
@@ -362,10 +366,9 @@ fun HomeScreen(
 
         // Top pending approval card
         pending.firstOrNull()?.let { item ->
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = Alabaster.Surface,
-                border = BorderStroke(1.dp, Alabaster.Terracotta.copy(alpha = 0.4f)),
+            WarmCard(
+                accentBorder = true,
+                elevation = 10.dp,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -409,39 +412,50 @@ fun HomeScreen(
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
-                            onClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                vm.approveAction(item.requestId)
-                            },
-                            shape = RoundedCornerShape(999.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Alabaster.InkPrimary,
-                                contentColor = Alabaster.Surface,
-                            ),
-                            modifier = Modifier.weight(1f),
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .warmDarkPillSurface(elevation = 6.dp)
+                                .pressableScale(pressedScale = 0.96f) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    vm.approveAction(item.requestId)
+                                }
+                                .padding(vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Text(text = "Approve", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                text = "Approve",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = Alabaster.Surface,
+                            )
                         }
-                        Button(
-                            onClick = { editingPending = item },
-                            shape = RoundedCornerShape(999.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Alabaster.SurfaceVariant,
-                                contentColor = Alabaster.InkPrimary,
-                            ),
+                        Box(
+                            modifier = Modifier
+                                .warmPillSurface(elevation = 3.dp)
+                                .pressableScale(pressedScale = 0.95f) { editingPending = item }
+                                .padding(horizontal = 18.dp, vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Text(text = "Edit", fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
+                            Text(
+                                text = "Edit",
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = Alabaster.InkPrimary,
+                            )
                         }
-                        Button(
-                            onClick = { vm.dismissAction(item.requestId) },
-                            shape = RoundedCornerShape(999.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Alabaster.SurfaceVariant,
-                                contentColor = Alabaster.InkSecondary,
-                            ),
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .pressableScale(pressedScale = 0.95f) { vm.dismissAction(item.requestId) }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Text(text = "Skip", fontSize = 12.5.sp)
+                            Text(
+                                text = "Skip",
+                                fontSize = 12.5.sp,
+                                color = Alabaster.InkSecondary,
+                            )
                         }
                     }
                     if (pending.size > 1) {

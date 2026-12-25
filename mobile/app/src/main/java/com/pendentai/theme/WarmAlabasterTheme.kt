@@ -45,13 +45,29 @@ object Alabaster {
     val AmbientSage = Color(0xFF4F8470)
     val Danger = Color(0xFFB84233)
 
-    // Selective glass tokens (applied only to floating taskbar & pearl orb)
-    val NavGlass = Color(0xCCFFFEFB) // crisp ~80% translucent ivory
-    val SpecularEdgeTop = Color(0xEAFFFFFF) // bright top light-catch rim
-    val SpecularEdgeBottom = Color(0x88DDD7CB)
-    val AuraTerracotta = Color(0x28C86D3B)
-    val AuraSage = Color(0x244F8470)
-    val AuraAmber = Color(0x22D9A45B)
+    // Selective glass & Golden Soft depth tokens (CPU-safe gradients + warm shadows)
+    val CanvasTop = Color(0xFFFAF3E6)
+    val CanvasMid = Color(0xFFF3EBDC)
+    val CanvasBottom = Color(0xFFE7DAC4)
+    val WarmShadow = Color(0xFF2E2418)
+
+    val CardTop = Color(0xEBFFFFFC)
+    val CardBottom = Color(0xD6FBF8F2)
+    val PillTop = Color(0xF2FFFFFD)
+    val PillBottom = Color(0xE0F8F4EC)
+    val DarkTop = Color(0xFF2C2925)
+    val DarkBottom = Color(0xFF151412)
+
+    val NavGlass = Color(0xDCFFFEFB) // soft warm translucent ivory
+    val NavGlassBottom = Color(0xCCF7F2E9)
+    val SpecularEdgeTop = Color(0xF2FFFFFF) // crisp top light-catch rim
+    val SpecularEdgeBottom = Color(0x88DDD4C3)
+
+    // Golden Soft radial aura glows (intensity 0.72)
+    val AuraGoldenTop = Color(0x3BE2A25C)   // ~23% sunlit amber
+    val AuraTerracotta = Color(0x29C86D3B)  // ~16% soft terracotta
+    val AuraSage = Color(0x1F4F8470)        // ~12% quiet ambient sage
+    val AuraAmber = Color(0x24D9A45B)
 }
 
 private val WarmAlabasterColors = lightColorScheme(

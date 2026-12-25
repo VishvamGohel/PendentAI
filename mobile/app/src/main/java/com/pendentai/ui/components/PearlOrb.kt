@@ -129,6 +129,22 @@ fun PearlOrb(
                 ),
         )
 
+        // Soft warm contact shadow resting gently beneath the porcelain orb
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .size(width = 114.dp, height = 22.dp)
+                .background(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            Alabaster.WarmShadow.copy(alpha = 0.14f),
+                            Color.Transparent,
+                        ),
+                    ),
+                    shape = CircleShape,
+                ),
+        )
+
         Box(
             modifier = Modifier
                 .size(152.dp)
@@ -138,29 +154,30 @@ fun PearlOrb(
                     scaleY = s
                 }
                 .shadow(
-                    elevation = 16.dp,
+                    elevation = 14.dp,
                     shape = CircleShape,
-                    ambientColor = Alabaster.InkPrimary.copy(alpha = 0.14f),
-                    spotColor = Alabaster.InkPrimary.copy(alpha = 0.10f),
+                    ambientColor = Alabaster.WarmShadow.copy(alpha = 0.16f),
+                    spotColor = dotColor.copy(alpha = 0.14f),
                 )
                 .clip(CircleShape)
                 .background(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            Color(0xE8FFFFFF),
-                            Color(0xB8F8F4EC),
-                            dotColor.copy(alpha = 0.20f),
-                        )
-                    )
+                            Color(0xFAFFFFFF),
+                            Color(0xE8FAF7F0),
+                            Color(0xD8EDE5D7),
+                            dotColor.copy(alpha = 0.18f),
+                        ),
+                    ),
                 )
                 .border(
                     width = 1.5.dp,
                     brush = Brush.linearGradient(
                         colors = listOf(
                             Alabaster.SpecularEdgeTop,
-                            Color(0xA6FFFFFF),
-                            dotColor.copy(alpha = 0.36f),
-                        )
+                            Color(0xB8FFFFFF),
+                            dotColor.copy(alpha = 0.30f),
+                        ),
                     ),
                     shape = CircleShape,
                 )
@@ -176,9 +193,21 @@ fun PearlOrb(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(11.dp)
-                        .background(dotColor, CircleShape),
-                )
+                        .size(20.dp)
+                        .background(
+                            brush = Brush.radialGradient(
+                                colors = listOf(dotColor.copy(alpha = 0.32f), Color.Transparent),
+                            ),
+                            shape = CircleShape,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(11.dp)
+                            .background(dotColor, CircleShape),
+                    )
+                }
                 Text(
                     text = label,
                     fontSize = 11.5.sp,

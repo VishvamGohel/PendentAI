@@ -52,6 +52,7 @@ import com.pendentai.theme.Alabaster
 import com.pendentai.theme.EditorialSerif
 import com.pendentai.ui.AppViewModel
 import com.pendentai.ui.components.EditActionDialog
+import com.pendentai.ui.components.WarmCard
 import com.pendentai.ui.components.pressableScale
 import java.time.Instant
 import java.time.LocalDate
@@ -276,10 +277,9 @@ private fun ActionCard(
     }
     val borderColor = if (item.status == "pending") Alabaster.Terracotta.copy(alpha = 0.42f) else Alabaster.Border
 
-    Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = Alabaster.Surface,
-        border = BorderStroke(1.dp, borderColor),
+    WarmCard(
+        accentBorder = item.status == "pending",
+        elevation = if (item.status == "pending") 10.dp else 8.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp)) {

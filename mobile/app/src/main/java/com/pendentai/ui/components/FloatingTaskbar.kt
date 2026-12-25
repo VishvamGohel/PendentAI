@@ -71,21 +71,25 @@ fun FloatingTaskbar(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Surface(
-            shape = RoundedCornerShape(999.dp),
-            color = Alabaster.NavGlass,
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .shadow(
-                    elevation = 16.dp,
+                    elevation = 12.dp,
                     shape = RoundedCornerShape(999.dp),
-                    ambientColor = Alabaster.InkPrimary.copy(alpha = 0.16f),
-                    spotColor = Alabaster.InkPrimary.copy(alpha = 0.12f),
+                    ambientColor = Alabaster.WarmShadow.copy(alpha = 0.16f),
+                    spotColor = Alabaster.WarmShadow.copy(alpha = 0.11f),
+                )
+                .clip(RoundedCornerShape(999.dp))
+                .background(
+                    brush = Brush.verticalGradient(
+                        colors = listOf(Alabaster.NavGlass, Alabaster.NavGlassBottom),
+                    ),
                 )
                 .border(
                     width = 1.dp,
                     brush = Brush.verticalGradient(
-                        colors = listOf(Alabaster.SpecularEdgeTop, Alabaster.SpecularEdgeBottom)
+                        colors = listOf(Alabaster.SpecularEdgeTop, Alabaster.SpecularEdgeBottom.copy(alpha = 0.55f)),
                     ),
                     shape = RoundedCornerShape(999.dp),
                 ),
@@ -99,11 +103,11 @@ fun FloatingTaskbar(
             ) {
                 AppTab.entries.forEach { tab ->
                     val selected = tab == activeTab
-                    val pillColor by animateColorAsState(
-                        targetValue = if (selected) Alabaster.InkPrimary else Color.Transparent,
-                        animationSpec = tween(180, easing = PendentMotion.EaseOutStrong),
-                        label = "navPill",
-                    )
+                    val pillModifier = if (selected) {
+                        Modifier.warmDarkPillSurface(elevation = 5.dp)
+                    } else {
+                        Modifier.clip(RoundedCornerShape(999.dp))
+                    }
                     val contentColor by animateColorAsState(
                         targetValue = if (selected) Alabaster.Surface else Alabaster.InkSubtle,
                         animationSpec = tween(160, easing = PendentMotion.EaseOutStrong),
@@ -113,8 +117,7 @@ fun FloatingTaskbar(
                         modifier = Modifier
                             .weight(1f)
                             .height(52.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(pillColor)
+                            .then(pillModifier)
                             .pressableScale(pressedScale = 0.94f) {
                                 if (!selected) {
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
