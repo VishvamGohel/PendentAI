@@ -1,0 +1,1 @@
+"""PendentAI backend package."""
